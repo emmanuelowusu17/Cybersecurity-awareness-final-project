@@ -6,7 +6,12 @@
    role="navigation" aria-label="Cybersecurity site navigation">
 
    <div class="container">
-       <a class="navbar-brand" href="index.html">Stay Safe <span class="accent-text">Online</span></a>
+       <!-- Logo + brand name. The shield emoji is the logo; role="img" and aria-label
+            give it alt text for screen readers, like alt="" does on an <img>. -->
+       <a class="navbar-brand" href="index.html">
+           <span role="img" aria-label="Stay Safe Online logo">🛡️</span>
+           Stay Safe <span class="accent-text">Online</span>
+       </a>
        <!-- "Hamburger" menu button that only appears on small screens.
             data-bs-target="#cyber-menu" tells Bootstrap which menu to open and close. -->
        <button class="navbar-toggler" type="button"
@@ -26,9 +31,7 @@
                <a class="nav-link" href="passwords.html">Passwords</a>
                <a class="nav-link" href="mfa.html">MFA</a>
                <a class="nav-link" href="resources.html">Resources</a>
-               <a class="nav-link" href="assessment.html">assessment</a>
-               <!-- "../" goes up one folder, back to the main portfolio. &larr; draws a left arrow. -->
-               <a class="nav-link portfolio-link" href="../index.html">&larr; Portfolio</a>
+               <a class="nav-link" href="assessment.html">Assessment</a>
            </div>
        </div>
    </div>

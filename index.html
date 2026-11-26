@@ -11,7 +11,7 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
         <!-- Custom CSS for the cybersecurity site -->
-        <link rel="stylesheet" href="cyber.css">
+        <link rel="stylesheet" href="css/style.css">
 
         <!-- Bootstrap's JavaScript runs the interactive parts, like the mobile menu button -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -21,7 +21,226 @@
     <!-- d-flex, flex-column, and min-vh-100 make the body at least as tall as the screen,
          so the footer stays at the bottom even when a page is short -->
     <body class="d-flex flex-column min-vh-100">
-        <!-- Empty box that the navbar from nav.html gets loaded into (see the script at the bottom) -->
+        <!-- 1. Navigation Bar: the navbar from nav.html gets loaded into this empty box
+             (see the script at the bottom) -->
         <div id="nav-placeholder"></div>
-</body>
+
+        <!-- flex-grow-1 lets the main content stretch to fill extra space, pushing the footer down -->
+        <main class="flex-grow-1">
+            <!-- 2. Hero Section -->
+            <section class="cyber-hero">
+                <h1>Recognize Threats. Protect Your Accounts. <span class="accent-text">Stay Safe Online.</span></h1>
+                <p>
+                    Cybercriminals look for easy targets. A few simple habits make you much harder
+                    to scam or hack. This guide shows you how to spot phishing, create strong
+                    passwords and turn on multi-factor authentication (MFA). Then you can test your
+                    skills with a hands-on assessment.
+                </p>
+
+                <!-- Hero image drawn with SVG code, so no image file is needed.
+                     role="img" plus the <title> works like alt text for screen readers.
+                     img-fluid shrinks it on small phone screens. -->
+                <svg class="img-fluid my-4" width="240" height="180" viewBox="0 0 240 180"
+                     role="img" aria-labelledby="hero-img-title">
+                    <title id="hero-img-title">Person safely using a laptop protected by a security shield</title>
+                    <!-- Person: head and shoulders -->
+                    <circle cx="120" cy="38" r="20" fill="#05142d"/>
+                    <path d="M75 110 Q75 66 120 66 Q165 66 165 110 Z" fill="#05142d"/>
+                    <!-- Laptop: lid and base -->
+                    <rect x="60" y="85" width="120" height="75" rx="6" fill="#0a58ca"/>
+                    <rect x="40" y="158" width="160" height="10" rx="4" fill="#05142d"/>
+                    <!-- Security shield with a green check mark on the laptop lid -->
+                    <path d="M120 98 L140 106 V122 Q140 138 120 147 Q100 138 100 122 V106 Z" fill="#ffffff"/>
+                    <polyline points="110,122 117,130 131,113" fill="none" stroke="#198754"
+                              stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+
+                <!-- Two buttons side by side. flex-wrap stacks them if the screen is too narrow,
+                     and gap-3 adds space between them. -->
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a href="phishing.html" class="btn btn-primary btn-lg">Start Learning</a>
+                    <a href="assessment.html" class="btn btn-outline-dark btn-lg">Test Your Knowledge</a>
+                </div>
+            </section>
+
+            <!-- 3. Why It Matters -->
+            <section class="cyber-section">
+                <h2>Why It Matters</h2>
+                <p class="text-center">If cybercriminals get your information, they can:</p>
+                <!-- Bootstrap grid: a row is split into 12 columns. col-md-4 takes 4 of them,
+                     so 3 boxes fit side by side on medium screens and up. On phones they stack.
+                     g-3 adds space between boxes, and h-100 makes them all the same height.
+                     aria-hidden="true" hides the decorative emoji icons from screen readers. -->
+                <div class="row g-3 text-center">
+                    <div class="col-md-4">
+                        <div class="alert alert-danger h-100 mb-0">
+                            <span class="fs-2 d-block" aria-hidden="true">🪪</span>
+                            <h3 class="h5">Steal your identity</h3>
+                            <p class="mb-0">Use your personal information to pretend to be you.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="alert alert-danger h-100 mb-0">
+                            <span class="fs-2 d-block" aria-hidden="true">💳</span>
+                            <h3 class="h5">Take your money</h3>
+                            <p class="mb-0">Get into your bank, payment or shopping accounts.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="alert alert-danger h-100 mb-0">
+                            <span class="fs-2 d-block" aria-hidden="true">🔐</span>
+                            <h3 class="h5">Take over your accounts</h3>
+                            <p class="mb-0">Lock you out of your email, school or social media.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Cybersecurity Statistics.
+                 target="_blank" opens the link in a new tab, and rel="noopener"
+                 stops that new tab from being able to control this page. -->
+            <section class="cyber-section">
+                <h2>By the Numbers</h2>
+                <div class="stat-box text-center">
+                    <p class="stat-number mb-1">$215,843,126</p>
+                    <p class="mb-1">lost to phishing and spoofing scams in 2025, based on complaints reported to the FBI.</p>
+                    <small>Source: <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" target="_blank" rel="noopener">FBI IC3 2025 Internet Crime Report</a>, p. 8</small>
+                </div>
+            </section>
+
+            <!-- 5. What You Will Learn
+                 d-flex flex-column on the card body plus mt-auto on the button pushes each
+                 button to the bottom, so they line up even if the text lengths differ. -->
+            <section class="cyber-section">
+                <h2>What You Will Learn</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card topic-card h-100">
+                            <div class="card-body d-flex flex-column">
+                                <span class="topic-icon" aria-hidden="true">🎣</span>
+                                <h3 class="card-title h4">Spot Phishing</h3>
+                                <p class="card-text">Learn the warning signs of fake emails, texts and links that try to trick you.</p>
+                                <a href="phishing.html" class="btn btn-primary mt-auto">Learn about phishing</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card topic-card h-100">
+                            <div class="card-body d-flex flex-column">
+                                <span class="topic-icon" aria-hidden="true">🔒</span>
+                                <h3 class="card-title h4">Create Strong Passwords</h3>
+                                <p class="card-text">Make passwords that are long, unique and easy for you to remember.</p>
+                                <a href="passwords.html" class="btn btn-primary mt-auto">Learn about passwords</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card topic-card h-100">
+                            <div class="card-body d-flex flex-column">
+                                <span class="topic-icon" aria-hidden="true">📲</span>
+                                <h3 class="card-title h4">Turn On MFA</h3>
+                                <p class="card-text">Add a second step to your login so a stolen password isn't enough.</p>
+                                <a href="mfa.html" class="btn btn-primary mt-auto">Learn about MFA</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Interactive Cybersecurity Assessment
+                 This checklist emoji is NOT decorative (the plan gives it alt text),
+                 so it uses role="img" and aria-label instead of aria-hidden. -->
+            <section class="cyber-section">
+                <h2>Interactive Cybersecurity Assessment</h2>
+                <div class="card topic-card">
+                    <div class="card-body text-center">
+                        <span class="topic-icon" role="img" aria-label="Checklist representing the assessment">📋</span>
+                        <p class="section-intro">
+                            Test what you know in two ways: a 10-question multiple-choice quiz and a
+                            "spot the phishing email" activity.
+                        </p>
+                        <ul class="list-unstyled">
+                            <li><strong>Feedback:</strong> Instant feedback with a short explanation for each answer.</li>
+                            <li><strong>Results:</strong> Your total score appears at the end.</li>
+                        </ul>
+                        <a href="assessment.html" class="btn btn-primary">Test Your Knowledge</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Safety Recommendations.
+                 The heading is an h2 for page structure, but class="h4" makes it look smaller. -->
+            <section class="cyber-section">
+                <div class="alert alert-primary">
+                    <h2 class="h4 text-start">Safety Recommendations</h2>
+                    <ul class="today-list mb-0">
+                        <li><strong>Recognize phishing:</strong> Check the sender and links before you click.</li>
+                        <li><strong>Use strong passwords:</strong> Create a unique password for every account and use a password manager.</li>
+                        <li><strong>Enable MFA:</strong> Add another layer of protection to your accounts.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- 8. Footer and References -->
+        <footer class="cyber-footer mt-5">
+            <div class="container">
+                <!-- References table. col-md-8 mx-auto keeps it narrow and centered on wide screens.
+                     scope="col" tells screen readers each header labels the column below it. -->
+                <div class="row">
+                    <div class="col-md-8 mx-auto">
+                        <div class="table-responsive">
+                            <table class="table table-sm text-start mb-3">
+                                <caption>Sources used on this site</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Organization</th>
+                                        <th scope="col">Resource</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>CISA</td>
+                                        <td><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener">Secure Our World</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>FTC</td>
+                                        <td><a href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams" target="_blank" rel="noopener">How to Recognize and Avoid Phishing Scams</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>NIST</td>
+                                        <td><a href="https://pages.nist.gov/800-63-4/" target="_blank" rel="noopener">Digital Identity Guidelines</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>FBI</td>
+                                        <td><a href="https://www.ic3.gov/" target="_blank" rel="noopener">Internet Crime Complaint Center (IC3)</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer links. aria-label tells screen readers this menu is different
+                     from the main navigation at the top. -->
+                <nav aria-label="Footer navigation" class="mb-2">
+                    <a href="index.html">Home</a> |
+                    <a href="phishing.html">Phishing</a> |
+                    <a href="passwords.html">Passwords</a> |
+                    <a href="mfa.html">MFA</a> |
+                    <a href="resources.html">Resources</a> |
+                    <a href="assessment.html">Assessment</a>
+                </nav>
+                <p class="mb-0">&copy; 2026 Stay Safe Online</p>
+            </div>
+        </footer>
+
+        <script>
+            // Copy nav.html into the empty nav-placeholder div at the top of the page.
+            // This way all pages share one navbar, so a menu change only happens in one file.
+            // Note: this needs a web server (like GitHub Pages or VS Code Live Server).
+            // The navbar may not show up if you just double-click the HTML file.
+            $("#nav-placeholder").load("nav.html");
+        </script>
+    </body>
 </html>
