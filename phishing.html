@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Spot Phishing | Cybersecurity Awareness Hub</title>
+        <!-- utf-8 lets emoji and special symbols display correctly -->
+        <meta charset="utf-8">
+        <!-- Makes the page fit the width of phone screens instead of zooming out -->
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <!-- Using bootstrap 5 framework-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Custom CSS for the cybersecurity site -->
+        <link rel="stylesheet" href="css/style.css">
+
+        <!-- Bootstrap's JavaScript runs the interactive parts, like the mobile menu button -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- jQuery is used at the bottom of the page to load the shared navbar -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    </head>
+    <!-- d-flex, flex-column, and min-vh-100 make the body at least as tall as the screen,
+         so the footer stays at the bottom even when a page is short -->
+    <body class="d-flex flex-column min-vh-100">
+        <!-- Empty box that the navbar from nav.html gets loaded into (see the script at the bottom) -->
+        <div id="nav-placeholder"></div>
+
+        <!-- flex-grow-1 lets the main content stretch to fill extra space, pushing the footer down -->
+        <main class="flex-grow-1">
+            <!-- Hero Section -->
+            <section class="cyber-hero">
+                <h1>Spot <span class="accent-text">Phishing</span></h1>
+                <p>Learn the warning signs of fake emails and texts before they trick you.</p>
+            </section>
+
+            <!-- What Is Phishing -->
+            <section class="cyber-section">
+                <h2>What Is Phishing?</h2>
+                <p class="section-intro">
+                    Phishing is when scammers send emails or text messages that pretend to be from a
+                    company you know, like your bank, a delivery service, or a streaming app. Their goal
+                    is to trick you into clicking a harmful link, opening an attachment, or giving away
+                    your passwords or financial information.
+                </p>
+
+                <h3 class="h5 mt-4">Common stories scammers use</h3>
+                <!-- col-sm-6 col-lg-4: 1 box per row on phones, 2 on small screens, 3 on large screens -->
+                <div class="row g-3">
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="trick-item h-100">"We noticed suspicious activity or a log-in attempt on your account."</div>
+                    </div>
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="trick-item h-100">"There's a problem with your account or payment information."</div>
+                    </div>
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="trick-item h-100">"Please confirm your personal or financial information."</div>
+                    </div>
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="trick-item h-100">An invoice for something you never bought.</div>
+                    </div>
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="trick-item h-100">"You're eligible for a government refund."</div>
+                    </div>
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="trick-item h-100">A coupon or offer for free stuff.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sample Phishing Email -->
+            <section class="cyber-section">
+                <h2>Can You Spot the Red Flags?</h2>
+                <div class="alert alert-warning">
+                    <strong>Practice example:</strong> This is a fake email made up for learning.
+                    "StreamFlix" is not a real company.
+                </div>
+
+                <div class="row g-4">
+                    <!-- The email. col-lg-7 + col-lg-5 = 12, so the email and the
+                         red flag list sit side by side on large screens. -->
+                    <div class="col-lg-7">
+                        <div class="card email-sample">
+                            <!-- Red numbered circles mark each red flag. aria-label lets screen readers
+                                 say "Red flag 1" instead of just "1".
+                                 The capital I in "streamfIix" is on purpose: it's red flag #1, so don't fix it.
+                                 &lt; and &gt; are codes for < and >, because typing < directly
+                                 would start an HTML tag. -->
+                            <div class="card-header">
+                                <p class="mb-1"><span class="flag-badge" aria-label="Red flag 1">1</span>
+                                    <strong>From:</strong> StreamFlix Billing &lt;billing@streamfIix-support.net&gt;</p>
+                                <p class="mb-0"><span class="flag-badge" aria-label="Red flag 2">2</span>
+                                    <strong>Subject:</strong> URGENT: Your account will be suspended in 24 hours</p>
+                            </div>
+                            <div class="card-body">
+                                <p><span class="flag-badge" aria-label="Red flag 3">3</span> Dear Customer,</p>
+                                <p>
+                                    We were unable to process your last payment. Your account is now on hold.
+                                    <span class="flag-badge" aria-label="Red flag 4">4</span> To avoid losing access,
+                                    please update your payment details within 24 hours.
+                                </p>
+                                <!-- A span styled to look like a button. It is not a real link,
+                                     so nobody can click it by accident. -->
+                                <p class="text-center">
+                                    <span class="fake-button">Update Payment Now</span>
+                                    <span class="flag-badge" aria-label="Red flag 5">5</span>
+                                </p>
+                                <p class="fake-url text-center">Link goes to: http://streamflix.account-billing-verify.net/login</p>
+                                <p class="mb-0">Thank you,<br>The StreamFlix Team</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- The red flags explained -->
+                    <div class="col-lg-5">
+                        <ol class="flag-list">
+                            <li><strong>Wrong sender address.</strong> Look closely: "streamf<strong>I</strong>ix" uses a capital I instead of a lowercase l, and it isn't the company's real website.</li>
+                            <li><strong>Urgent threat.</strong> Scammers rush you with scary deadlines so you act before you think.</li>
+                            <li><strong>Generic greeting.</strong> "Dear Customer" instead of your name.</li>
+                            <li><strong>Payment problem story.</strong> Real companies won't email or text you a link to update your payment information.</li>
+                            <li><strong>Suspicious link.</strong> The button leads to a strange website, not the company's real one.</li>
+                        </ol>
+                        <div class="alert alert-info mb-0">
+                            <strong>Good grammar doesn't mean it's safe.</strong> Bad spelling used to be a
+                            clue, but scammers can now use AI to write messages with perfect grammar.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recognize, Resist, Delete -->
+            <section class="cyber-section">
+                <h2>Recognize. Resist. Delete.</h2>
+                <div class="row g-4 text-center">
+                    <div class="col-md-4">
+                        <div class="card topic-card h-100">
+                            <div class="card-body">
+                                <span class="topic-icon" aria-hidden="true">🔍</span>
+                                <h3 class="h4">1. Recognize</h3>
+                                <p class="mb-0">Watch for urgent language, requests for personal info, misspelled addresses or links, and shortened links you don't trust.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card topic-card h-100">
+                            <div class="card-body">
+                                <span class="topic-icon" aria-hidden="true">✋</span>
+                                <h3 class="h4">2. Resist</h3>
+                                <p class="mb-0">Don't click links or open attachments. If the message might be real, go to the company's website or app yourself instead.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card topic-card h-100">
+                            <div class="card-body">
+                                <span class="topic-icon" aria-hidden="true">🗑️</span>
+                                <h3 class="h4">3. Report &amp; Delete</h3>
+                                <p class="mb-0">Report the message, then delete it. Don't reply, and don't click "unsubscribe."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- What If... (Bootstrap accordion)
+                 Clicking a button opens the panel named in its data-bs-target (#whatIf1, #whatIf2...).
+                 data-bs-parent="#whatIfAccordion" closes the other panels when one opens.
+                 The first panel has the "show" class, so it starts open.
+                 aria-expanded tells screen readers if a panel is open (true) or closed (false). -->
+            <section class="cyber-section">
+                <h2>What If...?</h2>
+                <div class="accordion" id="whatIfAccordion">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#whatIf1" aria-expanded="true" aria-controls="whatIf1">
+                                ...the message might be real?
+                            </button>
+                        </h3>
+                        <div id="whatIf1" class="accordion-collapse collapse show" data-bs-parent="#whatIfAccordion">
+                            <div class="accordion-body">
+                                Don't use any link or phone number in the message. Contact the company using a
+                                website, app, or phone number you already know is real, like the one on your card
+                                or your last bill.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#whatIf2" aria-expanded="false" aria-controls="whatIf2">
+                                ...I already clicked a link or opened an attachment?
+                            </button>
+                        </h3>
+                        <div id="whatIf2" class="accordion-collapse collapse" data-bs-parent="#whatIfAccordion">
+                            <div class="accordion-body">
+                                Update your security software, run a scan, and remove anything it finds. If you
+                                typed a password on the page, change that password right away, and turn on
+                                <a href="mfa.html">MFA</a> for that account.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#whatIf3" aria-expanded="false" aria-controls="whatIf3">
+                                ...I gave away personal or financial information?
+                            </button>
+                        </h3>
+                        <div id="whatIf3" class="accordion-collapse collapse" data-bs-parent="#whatIfAccordion">
+                            <div class="accordion-body">
+                                Go to <a href="https://www.identitytheft.gov" target="_blank" rel="noopener">IdentityTheft.gov</a>.
+                                It gives you step-by-step actions based on what was shared, like your Social Security,
+                                credit card, or bank account number.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#whatIf4" aria-expanded="false" aria-controls="whatIf4">
+                                ...I want to report a phishing message?
+                            </button>
+                        </h3>
+                        <div id="whatIf4" class="accordion-collapse collapse" data-bs-parent="#whatIfAccordion">
+                            <div class="accordion-body">
+                                <ul class="mb-0">
+                                    <li><strong>Email:</strong> forward it to reportphishing@apwg.org</li>
+                                    <li><strong>Text message:</strong> forward it to SPAM (7726)</li>
+                                    <li><strong>Any scam:</strong> report it to the FTC at <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener">ReportFraud.ftc.gov</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer and References (same layout as the home page) -->
+        <footer class="cyber-footer mt-5">
+            <div class="container">
+                <!-- References table. col-md-8 mx-auto keeps it narrow and centered on wide screens.
+                     scope="col" tells screen readers each header labels the column below it. -->
+                <div class="row">
+                    <div class="col-md-8 mx-auto">
+                        <div class="table-responsive">
+                            <table class="table table-sm text-start mb-3">
+                                <caption>Sources used on this page. See <a href="resources.html">Resources</a> for all sources.</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Organization</th>
+                                        <th scope="col">Resource</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>FTC</td>
+                                        <td><a href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams" target="_blank" rel="noopener">How to Recognize and Avoid Phishing Scams</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CISA</td>
+                                        <td><a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener">Recognize and Report Phishing</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer links. aria-label tells screen readers this menu is different
+                     from the main navigation at the top. -->
+                <nav aria-label="Footer navigation" class="mb-2">
+                    <a href="index.html">Home</a> |
+                    <a href="phishing.html">Phishing</a> |
+                    <a href="passwords.html">Passwords</a> |
+                    <a href="mfa.html">MFA</a> |
+                    <a href="resources.html">Resources</a> |
+                    <a href="assessment.html">Assessment</a>
+                </nav>
+                <p class="mb-0">&copy; 2026 Stay Safe Online</p>
+            </div>
+        </footer>
+
+        <script>
+            // Copy nav.html into the empty nav-placeholder div at the top of the page.
+            // This way all pages share one navbar, so a menu change only happens in one file.
+            // Note: this needs a web server (like GitHub Pages or VS Code Live Server).
+            // The navbar may not show up if you just double-click the HTML file.
+            $("#nav-placeholder").load("nav.html");
+        </script>
+    </body>
+</html>
