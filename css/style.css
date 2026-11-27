@@ -1,343 +1,313 @@
-/* ===== PAGE BACKGROUND ===== */
+/* ===== COLORS =====
+   Navy and blue match the portfolio. The darker blue (#0a58ca) is used
+   for text on white because light blue is hard to read on a white background. */
+
+/* ===== PAGE ===== */
 body {
+    background-color: #f4f7fb;
+    color: #1b2433;
+}
+
+/* ===== NAVIGATION ===== */
+.cyber-nav {
+    background-color: #05142d;
+}
+
+.accent-text {
+    color: #00bfff;
+}
+
+.portfolio-link {
+    color: #00bfff !important;
+}
+
+/* ===== HERO SECTION =====
+   Light background with a faint blue "digital grid", like graph paper or a
+   circuit board. Two gradients make 1px lines: one for rows, one (90deg)
+   for columns. background-size sets the size of each grid square. */
+.cyber-hero {
+    background-color: #e8f0fb;
     background-image:
-    linear-gradient(rgba(5, 20, 45, 0.65), rgba(5, 20, 45, 0.65)),
-    url("images/universe-background.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    
-}
-
-
-/* ===== HERO SECTION ===== */
-.hero {
-    color: white;
+        linear-gradient(rgba(10, 88, 202, 0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10, 88, 202, 0.10) 1px, transparent 1px);
+    background-size: 32px 32px;
+    border-bottom: 3px solid #0a58ca;
+    color: #1b2433;
     text-align: center;
+    padding: 60px 16px;
 }
 
-
-/* ===== PROFILE IMAGE ===== */
-.profile-image {
-    width: 350px;
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-    margin: auto;
+/* ===== CYBER-STYLE HEADINGS =====
+   Code-style font, like a computer terminal */
+.cyber-hero h1,
+.cyber-section h2 {
+    font-family: Consolas, "Courier New", monospace;
+    font-weight: bold;
+    color: #05142d;
 }
 
-.home-link {
-    color: #00bfff;
+/* Light blue (#00bfff) is too faint on a light background, so headings use the darker blue */
+.cyber-hero .accent-text {
+    color: #0a58ca;
 }
 
-.navbar-brand .owusu {
-    color: #00bfff;
-}
-
-.hero p {
+.cyber-hero p {
     max-width: 650px;
     margin-left: auto;
     margin-right: auto;
+    font-size: 1.15rem;
 }
 
-/* ===== SECTION HEADINGS ===== */
-.section-title {
-    color: white;
-    text-align: center;
-}
-
-.blue-text {
-    color: #00bfff
-}
-
-/* ===== SkILLS CARDS ===== */
-.skill-card {
-    background-color: rgba(5, 20, 45, 0.85);
-    border: 1px solid #00bfff;
-    box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
-    color: white;
-    border-radius: 10px;
-    text-align: center;
-    height: 120px; /* tall enough for a label that wraps onto 2 lines */
-    padding: 6px;
-    width: 110px;
-    /* Center the card in its column, and the logo + label inside the card */
+/* ===== SECTIONS ===== */
+.cyber-section {
+    max-width: 960px;
     margin-left: auto;
     margin-right: auto;
-    align-items: center;
-    justify-content: center;
+    padding: 48px 16px 0;
 }
 
-/*===== PROJECTS CARDS ===== */
-.project-card {
-    background-color: rgba(5, 20, 45, 0.85);
-    border: 1px solid #00bfff;
-    box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
-    color: white;
+.cyber-section h2 {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+/* Short blue line under each centered section heading */
+.cyber-section > h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #0a58ca;
+    margin: 10px auto 0;
+}
+
+/* ===== FBI STATISTIC BOX ===== */
+.stat-box {
+    background-color: white;
+    border: 2px solid #0a58ca;
     border-radius: 10px;
-    overflow: hidden;
+    padding: 24px 16px;
+}
+
+.stat-number {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #0a58ca;
+}
+
+/* ===== TOPIC CARDS ===== */
+.topic-card {
+    border: 1px solid #d6e0ee;
+    border-top: 5px solid #0a58ca;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(5, 20, 45, 0.08);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Lift and glow brighter on hover */
-.project-card:hover {
+/* Lift slightly on hover, like the portfolio project cards */
+.topic-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 0 20px rgba(0, 191, 255, 0.7);
+    box-shadow: 0 6px 16px rgba(5, 20, 45, 0.15);
 }
 
-/* Dark panel that holds the project image, same size on every card */
-.project-media {
-    background-color: #020a18;
-    height: 160px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px;
-    border-bottom: 1px solid rgba(0, 191, 255, 0.4);
+.topic-icon {
+    font-size: 2.5rem;
 }
 
-.project-card .card-title {
-    font-size: 1.25rem;
+/* ===== "DO THIS TODAY" CHECKLIST ===== */
+.today-list li {
     margin-bottom: 8px;
 }
 
-.project-card .card-text {
-    color: rgba(255, 255, 255, 0.85);
+/* ===== PHISHING PAGE ===== */
+/* Keeps intro paragraphs from stretching too wide to read comfortably */
+.section-intro {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-/* Small pill-shaped label, e.g. "Planned Project" */
-.project-status {
+/* Boxes for the "common stories scammers use" */
+.trick-item {
+    background-color: white;
+    border-left: 4px solid #b02a37;
+    border-radius: 6px;
+    padding: 12px 16px;
+    box-shadow: 0 2px 6px rgba(5, 20, 45, 0.08);
+}
+
+/* The fake example email */
+.email-sample {
+    border: 2px dashed #b02a37;
+}
+
+/* Numbered red circles that mark each red flag in the email */
+.flag-badge {
     display: inline-block;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    border-radius: 50%;
+    background-color: #b02a37;
+    color: white;
     font-size: 0.8rem;
-    color: #00bfff;
-    border: 1px solid #00bfff;
-    border-radius: 999px;
-    padding: 2px 10px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Looks like a button, but is just text so nobody can click it */
+.fake-button {
+    display: inline-block;
+    background-color: #b02a37; /* dark enough for white text to pass WAVE */
+    color: white;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.fake-url {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: #b02a37;
+    overflow-wrap: anywhere;
+}
+
+.flag-list li {
     margin-bottom: 10px;
 }
- /* "Visit the site" button on project cards: outlined in the portfolio's blue */
- .project-btn {
-    color: #00bfff;
-    border: 1px solid #00bfff;
- }
 
- .project-btn:hover,
- .project-btn:focus {
-    background-color: #00bfff;
-    color: #05142d;
- }
+/* ===== PASSWORDS PAGE ===== */
+/* Monospace font so every character in the example passwords is easy to see */
+.password-example {
+    font-family: monospace;
+    font-size: 1rem;
+}
 
- /* Same height for every logo so the labels line up */
- .logo-image {
-    height: 60px;
-    width: auto;
-    max-width: 80px;
-    object-fit: contain;
-    display: block;
- }
+/* Myth vs. fact boxes: red stripe for the myth, green for the fact */
+.myth-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(5, 20, 45, 0.08);
+}
 
- .skill-card h3 {
-    margin: 4px 0 0;
-    font-size: 16px;
- }
+.myth {
+    border-left: 4px solid #b02a37;
+    padding-left: 10px;
+}
 
- .skills-row {
-    max-width: 750px;
-    margin-left: auto;
-    margin-right: auto;
- }
+.fact {
+    border-left: 4px solid #198754;
+    padding-left: 10px;
+}
 
- .portfolio-container {
-    max-width: 900px;
-    margin-left: auto;
-    margin-right: auto;
- }
-
- .project-image {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
- }
-
- /* Projects page: image on the left, text on the right on wider screens */
- .project-card-wide .card-title {
-    font-size: 1.5rem;
- }
-
- @media (min-width: 768px) {
-    .project-card-wide .project-media {
-        width: 220px;
-        height: auto;
-        flex-shrink: 0;
-        border-bottom: none;
-        border-right: 1px solid rgba(0, 191, 255, 0.4);
-    }
- }
-
- /* Turn off the hover movement for people who prefer less motion */
- @media (prefers-reduced-motion: reduce) {
-    .project-card {
-        transition: none;
-    }
-    .project-card:hover {
-        transform: none;
-    }
- }
-
- .about-card {
-     background-color: rgba(5, 20, 45, 0.85);
-     border: 1px solid rgba(0, 191, 255, 0.4);
-     color: white;
-     max-width: 650px;
-    margin-left: auto;
-    margin-right: auto;
- }
-
- .about-card ul {
-    margin-bottom: 0;
- }
-
- .about-image {
-    width: 250px;
-    margin-top: 20px;
-    margin-bottom: 30px;
- }
-
- /* ===== HERO BUTTONS AND SUBTITLE ===== */
- .hero-subtitle {
-    font-size: 1.25rem;
-    color: rgba(255, 255, 255, 0.8);
-    margin-bottom: 16px;
- }
-
- .hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 20px;
- }
-
- /* Filled blue button for the main action on a page */
- .project-btn-solid {
-    background-color: #00bfff;
-    color: #05142d;
-    border: 1px solid #00bfff;
-    font-weight: 600;
- }
-
- .project-btn-solid:hover,
- .project-btn-solid:focus {
-    background-color: transparent;
-    color: #00bfff;
-    border-color: #00bfff;
- }
-
- /* ===== CONTACT ICON LINKS (hero and footer) ===== */
- .social-links {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    margin-top: 20px;
- }
-
- .social-links a {
-    color: white;
-    font-size: 1.6rem;
-    transition: color 0.2s ease;
- }
-
- .social-links a:hover,
- .social-links a:focus {
-    color: #00bfff;
- }
-
- /* ===== CONTACT SECTION AND PAGE ===== */
- .contact-cta p,
- .contact-intro {
-    color: rgba(255, 255, 255, 0.85);
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
- }
-
- .contact-intro {
-    margin-bottom: 30px;
- }
-
- .contact-row {
-    max-width: 750px;
-    margin-left: auto;
-    margin-right: auto;
- }
-
- /* The whole card is a link, so remove the underline and keep the text white */
- .contact-card {
-    background-color: rgba(5, 20, 45, 0.85);
-    border: 1px solid #00bfff;
-    box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+/* ===== MFA PAGE ===== */
+/* The 3 steps in "How MFA Stops Criminals" */
+.flow-step {
+    background-color: white;
+    border: 1px solid #d6e0ee;
     border-radius: 10px;
-    color: white;
-    text-align: center;
-    text-decoration: none;
-    padding: 24px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
- }
+    padding: 16px;
+    height: 100%;
+}
 
- .contact-card:hover,
- .contact-card:focus {
-    color: white;
-    transform: translateY(-4px);
-    box-shadow: 0 0 20px rgba(0, 191, 255, 0.7);
- }
+/* Last step is green to show the account stayed safe */
+.flow-step-safe {
+    border: 2px solid #198754;
+}
 
- .contact-card h2 {
-    font-size: 1.25rem;
-    margin-top: 10px;
- }
+.flow-arrow {
+    font-size: 2rem;
+    color: #0a58ca;
+}
 
- .contact-card p {
-    color: rgba(255, 255, 255, 0.85);
-    margin-bottom: 0;
-    word-break: break-word;
- }
+/* Ranked MFA methods: the colored left border shows how strong each one is */
+.method-item {
+    background-color: white;
+    border-left: 6px solid;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(5, 20, 45, 0.08);
+}
 
- .contact-icon {
-    font-size: 2.5rem;
-    color: #00bfff;
- }
+.method-best {
+    border-left-color: #198754;
+}
 
- /* ===== FOOTER ===== */
- .site-footer {
-    color: white;
-    background-color: rgba(5, 20, 45, 0.85);
-    border-top: 1px solid rgba(0, 191, 255, 0.4);
-    padding: 10px 0 4px;
- }
+.method-good {
+    border-left-color: #0a58ca;
+}
 
- .site-footer .social-links {
-    margin-top: 6px;
+.method-ok {
+    border-left-color: #ffc107;
+}
+
+/* ===== RESOURCES PAGE ===== */
+/* Each checklist group (Phishing, Passwords, MFA, Bonus) */
+.checklist-group {
+    background-color: white;
+    border: 1px solid #d6e0ee;
+    border-top: 5px solid #0a58ca;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.checklist-group .form-check {
     margin-bottom: 8px;
- }
+}
 
- @media (prefers-reduced-motion: reduce) {
-    .contact-card {
+/* When printing, hide the navbar and footer so only the content prints */
+@media print {
+    #nav-placeholder,
+    .cyber-footer {
+        display: none;
+    }
+    .cyber-hero {
+        padding: 16px;
+    }
+}
+
+/* ===== SOURCES LIST ===== */
+/* Long URLs wrap onto the next line instead of running off small screens */
+.source-url {
+    color: #0a58ca;
+    overflow-wrap: anywhere;
+}
+
+/* ===== FOOTER ===== */
+.cyber-footer {
+    background-color: #e8f0fb;
+    border-top: 3px solid #0a58ca;
+    color: #1b2433;
+    text-align: center;
+    padding: 20px 16px;
+}
+
+.cyber-footer a {
+    color: #0a58ca;
+}
+
+/* Turn off the hover movement for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    .topic-card {
         transition: none;
     }
-    .contact-card:hover,
-    .contact-card:focus {
+    .topic-card:hover {
         transform: none;
     }
- }
+}
 
- .projects-row {
-     max-width: 750px;
-    margin-left: auto;
-    margin-right: auto;
- }
+/* ===== HOME PAGE: LEFT-ALIGNED SECTION HEADINGS =====
+   Add class="section-left" to a cyber-section to put its heading on the left
+   with a full-width line under it, instead of the short centered line. */
+.section-left > h2 {
+    text-align: left;
+    border-bottom: 2px solid #d6e0ee;
+    padding-bottom: 8px;
+}
 
- 
+.section-left > h2::after {
+    display: none;
+}

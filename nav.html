@@ -36,3 +36,12 @@
        </div>
    </div>
 </nav>
+
+<script>
+    // Highlight the menu link for the page you are on.
+    // location.pathname is the page address, like "/phishing.html"; pop() keeps just the file name.
+    // On the main site address there is no file name, so it falls back to "index.html".
+    // aria-current="page" tells screen readers which page is the current one.
+    var currentPage = location.pathname.split("/").pop() || "index.html";
+    $('#cyber-menu .nav-link[href="' + currentPage + '"]').addClass("active").attr("aria-current", "page");
+</script>
