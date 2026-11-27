@@ -230,48 +230,45 @@
             </section>
         </main>
 
-        <!-- Footer and References (same layout as the home page) -->
+        <!-- Footer and References
+             The 4 references sit in a row: 2 per row on phones (col-6), 4 on medium screens (col-md-3).
+             Under them, the footer links are on the left and the copyright on the right. -->
         <footer class="cyber-footer mt-5">
-            <div class="container">
-                <!-- References table. col-md-8 mx-auto keeps it narrow and centered on wide screens.
-                     scope="col" tells screen readers each header labels the column below it. -->
-                <div class="row">
-                    <div class="col-md-8 mx-auto">
-                        <div class="table-responsive">
-                            <table class="table table-sm text-start mb-3">
-                                <caption>Sources used on this page. See <a href="resources.html">Resources</a> for all sources.</caption>
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Organization</th>
-                                        <th scope="col">Resource</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>FTC</td>
-                                        <td><a href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams" target="_blank" rel="noopener">How to Recognize and Avoid Phishing Scams</a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>CISA</td>
-                                        <td><a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener">Recognize and Report Phishing</a></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
+            <div class="container text-start">
+                <h2 class="h5">References</h2>
+                <div class="row g-3 mb-3">
+                    <div class="col-6 col-md-3">
+                        <strong>CISA</strong><br>
+                        <a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener">Secure Our World</a>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <strong>FTC</strong><br>
+                        <a href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams" target="_blank" rel="noopener">How to Recognize and Avoid Phishing Scams</a>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <strong>NIST</strong><br>
+                        <a href="https://pages.nist.gov/800-63-4/" target="_blank" rel="noopener">Digital Identity Guidelines</a>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <strong>FBI</strong><br>
+                        <a href="https://www.ic3.gov/" target="_blank" rel="noopener">Internet Crime Complaint Center (IC3)</a>
                     </div>
                 </div>
 
-                <!-- Footer links. aria-label tells screen readers this menu is different
-                     from the main navigation at the top. -->
-                <nav aria-label="Footer navigation" class="mb-2">
-                    <a href="index.html">Home</a> |
-                    <a href="phishing.html">Phishing</a> |
-                    <a href="passwords.html">Passwords</a> |
-                    <a href="mfa.html">MFA</a> |
-                    <a href="resources.html">Resources</a> |
-                    <a href="assessment.html">Assessment</a>
-                </nav>
-                <p class="mb-0">&copy; 2026 Stay Safe Online</p>
+                <!-- border-top draws the line; justify-content-between pushes the links
+                     and the copyright to opposite sides. aria-label tells screen readers
+                     this menu is different from the main navigation at the top. -->
+                <div class="d-flex flex-wrap justify-content-between gap-2 border-top pt-2">
+                    <nav aria-label="Footer navigation">
+                        <a href="index.html">Home</a> |
+                        <a href="phishing.html">Phishing</a> |
+                        <a href="passwords.html">Passwords</a> |
+                        <a href="mfa.html">MFA</a> |
+                        <a href="resources.html">Resources</a> |
+                        <a href="assessment.html">Assessment</a>
+                    </nav>
+                    <p class="mb-0">&copy; 2026 Stay Safe Online</p>
+                </div>
             </div>
         </footer>
 
