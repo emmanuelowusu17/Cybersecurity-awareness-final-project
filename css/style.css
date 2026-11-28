@@ -313,6 +313,43 @@ body {
 }
 
 /* ===== ASSESSMENT PAGE ===== */
+/* Soft blue gradient behind the whole page (only on pages with class="assessment-page") */
+.assessment-page {
+    background: linear-gradient(180deg, #f4f7fb 0%, #e6eef9 100%);
+    background-attachment: fixed;
+}
+
+/* Each main section sits in its own white panel with rounded corners and a soft shadow.
+   width: calc(100% - 24px) leaves a 12px gap on each side on phones. */
+.assessment-page .panel {
+    background-color: white;
+    border: 1px solid #d6e0ee;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(5, 20, 45, 0.08);
+    padding: 32px 28px;
+    margin: 32px auto 0;
+    width: calc(100% - 24px);
+}
+
+/* Instructions panel gets a blue stripe on the left so it stands out as a note */
+.assessment-page .panel-instructions {
+    border-left: 6px solid #0a58ca;
+}
+
+/* Light gray question cards so they stand out from the white panel */
+.assessment-page .quiz-card {
+    background-color: #f8fafd;
+    border-color: #d6e0ee;
+}
+
+/* Smaller padding on phones so there's more room for the content */
+@media (max-width: 576px) {
+    .assessment-page .panel {
+        padding: 20px 16px;
+        margin-top: 20px;
+    }
+}
+
 /* Dashed box next to the Submit Quiz button that shows the score and rating */
 .score-box {
     border: 2px dashed #0a58ca;

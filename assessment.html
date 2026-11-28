@@ -20,7 +20,8 @@
     </head>
     <!-- d-flex, flex-column, and min-vh-100 make the body at least as tall as the screen,
          so the footer stays at the bottom even when a page is short -->
-    <body class="d-flex flex-column min-vh-100">
+    <!-- assessment-page turns on the panel and background styles for this page only (see style.css) -->
+    <body class="d-flex flex-column min-vh-100 assessment-page">
         <!-- Empty box that the navbar from nav.html gets loaded into (see the script at the bottom) -->
         <div id="nav-placeholder"></div>
 
@@ -62,19 +63,15 @@
 
             <!-- Instructions.
                  The heading is an h2 for page structure, but class="h5" makes it look smaller. -->
-            <section class="cyber-section">
-                <div class="card">
-                    <div class="card-body">
-                        <h2 class="h5 text-start">Instructions</h2>
-                        <ul class="mb-0">
-                            <li>Complete Part 1 by choosing one answer for each question.</li>
-                            <li>In Part 2, read the sample email carefully.</li>
-                            <li>Click the parts of the email you think are suspicious.</li>
-                            <li>Click the buttons to check your answers and see your score.</li>
-                            <li>Click Retake Assessment to try again.</li>
-                        </ul>
-                    </div>
-                </div>
+            <section class="cyber-section panel panel-instructions">
+                <h2 class="h5 text-start">Instructions</h2>
+                <ul class="mb-0">
+                    <li>Complete Part 1 by choosing one answer for each question.</li>
+                    <li>In Part 2, read the sample email carefully.</li>
+                    <li>Click the parts of the email you think are suspicious.</li>
+                    <li>Click the buttons to check your answers and see your score.</li>
+                    <li>Click Retake Assessment to try again.</li>
+                </ul>
             </section>
 
             <!-- ===== PART 1: MULTIPLE-CHOICE QUIZ =====
@@ -85,7 +82,7 @@
                  so clicking the words also picks the answer.
                  col-md-6 puts the 4 choices in 2 columns on wider screens, 1 column on phones.
                  The empty feedback box (feedback1, feedback2...) is filled in by JavaScript. -->
-            <section class="cyber-section section-left" id="part1">
+            <section class="cyber-section section-left panel" id="part1">
                 <h2>Part 1: Multiple-Choice Quiz</h2>
                 <p>Choose one answer for each question, then click <strong>Submit Quiz</strong>.</p>
 
@@ -367,7 +364,7 @@
 
             <!-- ===== PART 2: SPOT THE PHISHING EMAIL =====
                  tabindex="-1" on the heading lets the Continue button move the keyboard focus here. -->
-            <section class="cyber-section section-left" id="part2">
+            <section class="cyber-section section-left panel" id="part2">
                 <h2 id="part2-heading" tabindex="-1">Part 2: Spot the Phishing Email</h2>
                 <p>Click every part of this email that looks suspicious. Some parts are safe, so look closely!</p>
                 <div class="alert alert-warning">
@@ -438,7 +435,7 @@
                  After the quiz is submitted, JavaScript highlights the row that matches the score.
                  scope="col" tells screen readers each header labels the column below it.
                  The emoji are decorative, so aria-hidden hides them. -->
-            <section class="cyber-section section-left" id="results">
+            <section class="cyber-section section-left panel" id="results">
                 <h2>Your Results</h2>
                 <div class="table-responsive">
                     <table class="table table-bordered bg-white align-middle">
