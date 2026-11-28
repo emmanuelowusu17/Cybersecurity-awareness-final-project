@@ -311,3 +311,21 @@ body {
 .section-left > h2::after {
     display: none;
 }
+
+/* ===== ASSESSMENT PAGE ===== */
+/* Dashed box next to the Submit Quiz button that shows the score and rating */
+.score-box {
+    border: 2px dashed #0a58ca;
+    border-radius: 8px;
+    padding: 8px 16px;
+    background-color: white;
+}
+
+/* Green or red left stripe on a question card after the quiz is checked */
+.quiz-card.correct {
+    border-left: 6px solid #198754;
+}
+
+.quiz-card.incorrect {
+    border-left: 6px solid #b02a37;
+}
