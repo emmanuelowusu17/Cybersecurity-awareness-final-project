@@ -329,3 +329,51 @@ body {
 .quiz-card.incorrect {
     border-left: 6px solid #b02a37;
 }
+
+/* Clickable parts of the sample email. They are real buttons (for keyboard users),
+   but styled to look like plain email text. */
+.email-part {
+    background-color: transparent;
+    border: 0;
+    padding: 2px 4px;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Dashed blue outline on hover, and a blue glow when a keyboard user tabs to it */
+.email-part:hover {
+    outline: 2px dashed #0a58ca;
+}
+
+.email-part:focus-visible {
+    box-shadow: 0 0 0 3px rgba(10, 88, 202, 0.5);
+}
+
+/* The "Verify Account Now" part keeps its red button look (see .fake-button) */
+.email-part.fake-button {
+    background-color: #b02a37;
+    color: white;
+    padding: 8px 20px;
+}
+
+/* A red flag the visitor found: yellow background and a solid red outline */
+.email-part.flag-found {
+    background-color: #fff3cd;
+    outline: 2px solid #b02a37;
+}
+
+/* A red flag the visitor missed (shown after Check My Answers): pink background, dashed red outline */
+.email-part.flag-missed {
+    background-color: #f8d7da;
+    outline: 2px dashed #b02a37;
+}
+
+/* The fake link button keeps its red background, with the outline drawn a little outside it */
+.email-part.fake-button.flag-found,
+.email-part.fake-button.flag-missed {
+    background-color: #b02a37;
+    outline-offset: 3px;
+}

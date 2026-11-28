@@ -1,6 +1,7 @@
 // =====================================================================
 // Assessment page JavaScript
 // Part 1: Multiple-Choice Quiz
+// Part 2: Spot the Phishing Email
 // =====================================================================
 
 // ===== QUIZ DATA (arrays) =====
@@ -102,6 +103,18 @@ function checkQuiz() {
     document.getElementById("quiz-score").innerHTML = quizScore;
     showRating(quizScore);
     showMissedTopics(missedLessons);
+
+    // Show the button that takes the visitor to Part 2
+    document.getElementById("continue-btn").classList.remove("d-none");
+}
+
+
+// ===== FUNCTION: goToPart2 =====
+// Runs when the visitor clicks Continue to Part 2. Scrolls down to the phishing email.
+function goToPart2() {
+    document.getElementById("part2").scrollIntoView({ behavior: "smooth" });
+    // Move the keyboard focus to the Part 2 heading too
+    document.getElementById("part2-heading").focus({ preventScroll: true });
 }
 
 
@@ -163,10 +176,149 @@ function showMissedTopics(missedLessons) {
 }
 
 
+// =====================================================================
+// PART 2: SPOT THE PHISHING EMAIL
+// =====================================================================
+
+// The 7 red flags. Each name matches a data-flag="..." in the email's HTML.
+const redFlags = ["sender", "greeting", "urgent", "spelling", "link", "info", "attachment"];
+
+// The name shown in the checklist for each red flag
+const flagNames = {
+    sender: "Sender address",
+    greeting: "Generic greeting",
+    urgent: "Urgent language",
+    spelling: "Spelling errors",
+    link: "Fake link",
+    info: "Asks for personal info",
+    attachment: "Attachment"
+};
+
+// The explanation shown when a red flag is found (or missed)
+const flagExplanations = {
+    sender: "The address doesn't match the real company. \"bank-secure-alertz.co\" is not your bank's website, and \"alertz\" is misspelled.",
+    greeting: "\"Dear Customer\" is a generic greeting. Your real bank would use your name.",
+    urgent: "Urgent threats like \"URGENT\" and \"closed in 24 hours\" pressure you to act before you think.",
+    spelling: "\"you're informations\" has spelling and grammar mistakes. Real companies check their messages carefully.",
+    link: "The button says \"Verify Account Now,\" but its real web address is http://bank-secure-alertz.co.login-verify.net, not your bank's website.",
+    info: "Real banks never ask for your password or full account number in an email.",
+    attachment: "You weren't expecting this file. Zip attachments can hide harmful software like ransomware."
+};
+
+// Variable (array) that keeps track of the red flags the visitor has found
+let foundFlags = [];
+
+
+// ===== FUNCTION: checkFlag =====
+// Runs when the visitor clicks any part of the email.
+function checkFlag(event) {
+    // event.currentTarget is the button that was clicked; dataset.flag reads its data-flag
+    const flag = event.currentTarget.dataset.flag;
+    const feedback = document.getElementById("phishing-feedback");
+    feedback.classList.remove("d-none", "alert-warning", "alert-info", "alert-secondary");
+
+    if (flag !== "safe") {
+        // It's a red flag
+        if (foundFlags.includes(flag)) {
+            // Already found: don't count it again
+            feedback.innerHTML = "You already found this one!";
+            feedback.classList.add("alert-info");
+        } else {
+            // New red flag: highlight it, explain it, tick it, and add 1 to the counter
+            foundFlags.push(flag);
+            highlightFlag(flag, "flag-found");
+            feedback.innerHTML = '<span aria-hidden="true">⚠</span> <strong>Red flag: ' + flagNames[flag] + ".</strong> " +
+                flagExplanations[flag];
+            feedback.classList.add("alert-warning");
+            tickChecklist(flag);
+            document.getElementById("flag-count").innerHTML = foundFlags.length;
+        }
+    } else {
+        // It's a safe part of the email
+        feedback.innerHTML = "This part is not a red flag. Look closer!";
+        feedback.classList.add("alert-secondary");
+    }
+}
+
+
+// ===== FUNCTION: highlightFlag =====
+// Adds a highlight class to every part of the email that belongs to this red flag.
+function highlightFlag(flag, className) {
+    const parts = document.querySelectorAll('.email-part[data-flag="' + flag + '"]');
+    for (let i = 0; i < parts.length; i++) {
+        parts[i].classList.remove("flag-missed");
+        parts[i].classList.add(className);
+    }
+}
+
+
+// ===== FUNCTION: tickChecklist =====
+// Changes ☐ to ☑ for a found red flag. The hidden "(found)" text is for screen readers.
+function tickChecklist(flag) {
+    const item = document.getElementById("check-" + flag);
+    item.innerHTML = '<span aria-hidden="true">☑</span> ' + flagNames[flag] + ' <span class="visually-hidden">(found)</span>';
+    item.classList.add("text-success", "fw-bold");
+}
+
+
+// ===== FUNCTION: checkPhishing =====
+// Runs when the visitor clicks Check My Answers.
+function checkPhishing() {
+    const result = document.getElementById("phishing-result");
+    result.classList.remove("d-none", "alert-success", "alert-warning");
+
+    if (foundFlags.length === redFlags.length) {
+        result.innerHTML = "<strong>7 / 7 – Great job! You spotted every red flag.</strong>";
+        result.classList.add("alert-success");
+    } else {
+        // Show the score, then highlight and explain every red flag that was missed
+        let html = "<strong>You found " + foundFlags.length + " / 7 red flags.</strong> Here's what you missed:<ul class=\"mb-0\">";
+        for (let i = 0; i < redFlags.length; i++) {
+            const flag = redFlags[i];
+            if (!foundFlags.includes(flag)) {
+                highlightFlag(flag, "flag-missed");
+                html = html + "<li><strong>" + flagNames[flag] + ":</strong> " + flagExplanations[flag] + "</li>";
+            }
+        }
+        html = html + "</ul>";
+        result.innerHTML = html;
+        result.classList.add("alert-warning");
+    }
+}
+
+
+// ===== FUNCTION: resetPhishing =====
+// Clears all highlights, ticks, feedback, and sets the counter back to 0 / 7.
+function resetPhishing() {
+    foundFlags = [];
+
+    const parts = document.querySelectorAll(".email-part");
+    for (let i = 0; i < parts.length; i++) {
+        parts[i].classList.remove("flag-found", "flag-missed");
+    }
+
+    for (let i = 0; i < redFlags.length; i++) {
+        const item = document.getElementById("check-" + redFlags[i]);
+        item.innerHTML = '<span aria-hidden="true">☐</span> ' + flagNames[redFlags[i]];
+        item.classList.remove("text-success", "fw-bold");
+    }
+
+    document.getElementById("flag-count").innerHTML = "0";
+    const feedback = document.getElementById("phishing-feedback");
+    const result = document.getElementById("phishing-result");
+    feedback.innerHTML = "";
+    result.innerHTML = "";
+    feedback.classList.add("d-none");
+    result.classList.add("d-none");
+}
+
+
 // ===== FUNCTION: retakeAssessment =====
-// Runs when the visitor clicks Retake Assessment. Clears everything and goes back to Question 1.
+// Runs when the visitor clicks Retake Assessment. Clears both parts and goes back to Question 1.
 function retakeAssessment() {
     quizScore = 0;
+    resetPhishing();
+    document.getElementById("continue-btn").classList.add("d-none");
 
     for (let i = 1; i <= totalQuestions; i++) {
         // Uncheck every radio button in this question
@@ -198,4 +350,12 @@ function retakeAssessment() {
 // ===== EVENT LISTENERS =====
 // Connect each button to the function that should run when it's clicked.
 document.getElementById("submit-quiz").addEventListener("click", checkQuiz);
+document.getElementById("continue-btn").addEventListener("click", goToPart2);
+document.getElementById("check-phishing").addEventListener("click", checkPhishing);
 document.getElementById("retake-btn").addEventListener("click", retakeAssessment);
+
+// Every clickable part of the email gets the same listener, using a loop
+const emailParts = document.querySelectorAll(".email-part");
+for (let i = 0; i < emailParts.length; i++) {
+    emailParts[i].addEventListener("click", checkFlag);
+}

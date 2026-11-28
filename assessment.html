@@ -358,9 +358,80 @@
                         <p class="mb-0 fw-bold">Quiz Score: <span id="quiz-score">__</span> / 10</p>
                         <p id="quiz-rating" class="mb-0"></p>
                     </div>
+                    <!-- Hidden (d-none) until the quiz is submitted, then JavaScript shows it -->
+                    <button type="button" id="continue-btn" class="btn btn-outline-primary d-none">Continue to Part 2 &rarr;</button>
                 </div>
                 <!-- Shows "Please answer every question..." if some questions are skipped -->
                 <div id="quiz-message" class="alert alert-warning mt-3 d-none" role="alert"></div>
+            </section>
+
+            <!-- ===== PART 2: SPOT THE PHISHING EMAIL =====
+                 tabindex="-1" on the heading lets the Continue button move the keyboard focus here. -->
+            <section class="cyber-section section-left" id="part2">
+                <h2 id="part2-heading" tabindex="-1">Part 2: Spot the Phishing Email</h2>
+                <p>Click every part of this email that looks suspicious. Some parts are safe, so look closely!</p>
+                <div class="alert alert-warning">
+                    <strong>Practice example:</strong> This is a fake email made up for learning. Nothing here is a real link.
+                </div>
+
+                <div class="row g-4">
+                    <!-- The sample email (col-lg-8) -->
+                    <div class="col-lg-8">
+                        <!-- Every clickable part is a real <button>, so keyboard users can Tab to it
+                             and press Enter, just like clicking with a mouse.
+                             data-flag tells JavaScript which red flag the part belongs to,
+                             or "safe" if it's not a red flag. The subject and the
+                             "24 hours" sentence are both data-flag="urgent", so either one finds that flag. -->
+                        <div class="card email-sample">
+                            <div class="card-header bg-light">
+                                <p class="mb-1"><strong>From:</strong>
+                                    <button type="button" class="email-part" data-flag="sender">support@bank-secure-alertz.co</button></p>
+                                <p class="mb-1"><strong>Date:</strong>
+                                    <button type="button" class="email-part" data-flag="safe">November 28, 2026</button></p>
+                                <p class="mb-0"><strong>Subject:</strong>
+                                    <button type="button" class="email-part" data-flag="urgent">URGENT: Account Suspended!!</button></p>
+                            </div>
+                            <div class="card-body">
+                                <p><button type="button" class="email-part" data-flag="greeting">Dear Customer,</button></p>
+                                <p><button type="button" class="email-part" data-flag="urgent">Your account will be closed in 24 hours!</button></p>
+                                <p><button type="button" class="email-part" data-flag="spelling">Please verify you're informations below.</button></p>
+                                <!-- Looks like a link button, but it's not a real link, so nobody can be sent anywhere -->
+                                <p><button type="button" class="email-part fake-button" data-flag="link">Verify Account Now</button></p>
+                                <p><button type="button" class="email-part" data-flag="info">Enter your password and account number to confirm it's you.</button></p>
+                                <p><button type="button" class="email-part border rounded" data-flag="attachment"><span aria-hidden="true">📎</span> Attachment: Invoice_Details.zip</button></p>
+                                <p><button type="button" class="email-part" data-flag="safe">Thank you for banking with us.</button></p>
+                                <p class="mb-0"><button type="button" class="email-part" data-flag="safe">Customer Support Team</button></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Red flags panel (col-lg-4): counter, checklist, Check My Answers button.
+                         On phones it stacks under the email. -->
+                    <div class="col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h3 class="h5" aria-live="polite">Red Flags Found: <span id="flag-count">0</span> / 7</h3>
+                                <!-- JavaScript changes ☐ to ☑ when a red flag is found -->
+                                <ul class="list-unstyled" id="flag-checklist">
+                                    <li id="check-sender"><span aria-hidden="true">☐</span> Sender address</li>
+                                    <li id="check-greeting"><span aria-hidden="true">☐</span> Generic greeting</li>
+                                    <li id="check-urgent"><span aria-hidden="true">☐</span> Urgent language</li>
+                                    <li id="check-spelling"><span aria-hidden="true">☐</span> Spelling errors</li>
+                                    <li id="check-link"><span aria-hidden="true">☐</span> Fake link</li>
+                                    <li id="check-info"><span aria-hidden="true">☐</span> Asks for personal info</li>
+                                    <li id="check-attachment"><span aria-hidden="true">☐</span> Attachment</li>
+                                </ul>
+                                <button type="button" id="check-phishing" class="btn btn-primary">Check My Answers</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback after each click (explanation, "not a red flag", or "already found").
+                     aria-live="polite" makes screen readers read it when it changes. -->
+                <div id="phishing-feedback" class="alert mt-3 d-none" aria-live="polite"></div>
+                <!-- Result after Check My Answers -->
+                <div id="phishing-result" class="alert mt-3 d-none" aria-live="polite"></div>
             </section>
 
             <!-- ===== YOUR RESULTS =====
@@ -371,7 +442,7 @@
                 <h2>Your Results</h2>
                 <div class="table-responsive">
                     <table class="table table-bordered bg-white align-middle">
-                        <caption>Your rating is based on your Part 1 quiz score.</caption>
+                        <caption>Your rating is based on your Part 1 quiz score. Part 2 shows its own score out of 7.</caption>
                         <thead class="table-light">
                             <tr>
                                 <th scope="col">Score</th>
