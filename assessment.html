@@ -26,6 +26,7 @@
         <div id="nav-placeholder"></div>
 
         <!-- flex-grow-1 lets the main content stretch to fill extra space, pushing the footer down -->
+        <!-- US2: Interactive assessment page so visitors can test what they learned -->
         <main class="flex-grow-1">
             <!-- Hero Section
                  Image on the left (col-lg-5), heading and intro on the right (col-lg-7).
@@ -82,6 +83,7 @@
                  so clicking the words also picks the answer.
                  col-md-6 puts the 4 choices in 2 columns on wider screens, 1 column on phones.
                  The empty feedback box (feedback1, feedback2...) is filled in by JavaScript. -->
+            <!-- US2: Multiple-choice quiz so visitors can test their knowledge -->
             <section class="cyber-section section-left panel" id="part1">
                 <h2>Part 1: Multiple-Choice Quiz</h2>
                 <p>Choose one answer for each question, then click <strong>Submit Quiz</strong>.</p>
@@ -364,6 +366,7 @@
 
             <!-- ===== PART 2: SPOT THE PHISHING EMAIL =====
                  tabindex="-1" on the heading lets the Continue button move the keyboard focus here. -->
+            <!-- US2: Phishing email activity so visitors can practice spotting red flags -->
             <section class="cyber-section section-left panel" id="part2">
                 <h2 id="part2-heading" tabindex="-1">Part 2: Spot the Phishing Email</h2>
                 <p>Click every part of this email that looks suspicious. Some parts are safe, so look closely!</p>
@@ -435,6 +438,7 @@
                  After the quiz is submitted, JavaScript highlights the row that matches the score.
                  scope="col" tells screen readers each header labels the column below it.
                  The emoji are decorative, so aria-hidden hides them. -->
+            <!-- US2: Results with the rating, retake button and links to missed lessons -->
             <section class="cyber-section section-left panel" id="results">
                 <h2>Your Results</h2>
                 <div class="table-responsive">

@@ -1,5 +1,6 @@
 // =====================================================================
 // Assessment page JavaScript
+// US2: Assessment page interactivity (quiz scoring and phishing email detection)
 // Part 1: Multiple-Choice Quiz
 // Part 2: Spot the Phishing Email
 // =====================================================================
